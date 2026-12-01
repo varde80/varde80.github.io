@@ -19,20 +19,20 @@
     {
         "id": "prep2",
         "type": "journal",
-        "title": "ReFract: Projection-aware diffusion models with cross-domain attention for noise-robust electron backscatter diffraction pattern restoration and crystallographic indexing",
+        "title": "ReFract: Projection-aware diffusion model with Radon-domain attention for noise-robust electron backscatter diffraction pattern restoration and crystallographic indexing",
         "authors": [
             "Hoang Hai Nam Nguyen+^",
             "Chihun Lee+",
             "Jaimyun Jung",
             "Eun Young Kim",
-            "Sangwon Lee",
             "Kyung Song",
+            "Sang-Won Lee",
             "Seong-Hoon Kang",
             "Ho Won Lee^*"
         ],
-        "journal": "In preparation",
+        "journal": "Under review",
         "year": 2026,
-        "status": "In preparation",
+        "status": "Under review",
         "featured": false
     },
     {
