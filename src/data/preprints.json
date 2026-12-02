@@ -73,12 +73,13 @@
     {
         "id": "prep5",
         "type": "journal",
-        "title": "Dual-representation mesh-based graph neural networks for predicting mechanical response and stress–strain evolution behavior of ultra-thin steel steels",
+        "title": "Coupling integration points and mesh nodes in graph neural network surrogates for crystal plasticity simulations",
         "authors": [
             "Minh Tien Tran^",
             "Hoang Cuong Phan",
             "Mooyeong Joo^",
             "Hoang Hai Nam Nguyen^",
+            "Roland Aydin",
             "Seong-Hoon Kang",
             "Dong-Kyu Kim",
             "Ho Won Lee^*"
