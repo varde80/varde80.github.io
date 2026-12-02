@@ -73,7 +73,7 @@
     {
         "id": "prep5",
         "type": "journal",
-        "title": "Coupling integration points and mesh nodes in graph neural network surrogates for crystal plasticity simulations",
+        "title": "Coupling integration points and finite element nodes in graph neural network surrogates for crystal plasticity simulations",
         "authors": [
             "Minh Tien Tran^",
             "Hoang Cuong Phan",
