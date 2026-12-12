@@ -7,6 +7,7 @@ Generates professional bilingual (English/Korean) PDF CVs with modern design.
 import json
 import os
 import re
+import subprocess
 import sys
 from dataclasses import dataclass
 from datetime import datetime
@@ -1425,13 +1426,25 @@ PERSONAL_INFO_PATH = SCRIPT_DIR / "personal_info.json"
 PERSONAL_REQUIRED_KEYS = ['rrn', 'address', 'bank', 'account_number']
 
 
-# Environment-variable fallback (user keeps master copies in ~/.zshrc)
+# Fallback: Priv_* environment variable, then macOS Keychain item of the same
+# service name (~/.zshrc priv-set; values are no longer kept in the file)
 PERSONAL_ENV_VARS = {
     'rrn': 'Priv_rrn',
     'address': 'Priv_address_h',  # home address; Priv_address_c is the office
     'bank': 'Priv_bank',
     'account_number': 'Priv_account',
 }
+
+
+def keychain_get(service):
+    try:
+        out = subprocess.run(
+            ['security', 'find-generic-password', '-a', os.environ.get('USER', ''),
+             '-s', service, '-w'],
+            capture_output=True, text=True, timeout=10)
+    except (OSError, subprocess.SubprocessError):
+        return ''
+    return out.stdout.rstrip('\n') if out.returncode == 0 else ''
 
 
 def load_personal_info():
@@ -1444,11 +1457,11 @@ def load_personal_info():
             info = json.load(f)
     for key, env_var in PERSONAL_ENV_VARS.items():
         if not str(info.get(key, '')).strip():
-            info[key] = os.environ.get(env_var, '')
+            info[key] = os.environ.get(env_var, '') or keychain_get(env_var)
     missing = [k for k in PERSONAL_REQUIRED_KEYS if not str(info.get(k, '')).strip()]
     if missing:
         print(f"error: no personal info for {missing} — fill "
-              f"{PERSONAL_INFO_PATH.name} or export "
+              f"{PERSONAL_INFO_PATH.name} or register in Keychain (priv-set) "
               f"{[PERSONAL_ENV_VARS[k] for k in missing]}", file=sys.stderr)
         sys.exit(1)
     return info
