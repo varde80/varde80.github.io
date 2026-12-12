@@ -31,3 +31,6 @@ letters/
 
 rawdata/
 _workspace/
+
+# Playwright MCP page snapshots (local browser automation output)
+.playwright-mcp/
